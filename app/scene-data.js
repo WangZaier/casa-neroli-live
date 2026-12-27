@@ -1,11 +1,19 @@
+import {hostedAsset} from './hosted.js'
+
 // The workstation sends Content-Encoding. The portable version also runs on
 // plain static hosts, so decode a gzip member only if it is still compressed.
 export async function readScene(name,signal){
  const version=/^p-(?:meadow|fitted|index|bundle)/.test(name)?17:name==='weave.z'?19:name==='meadow.z'?14:10
- const response=await fetch('./scene/'+name+'?r='+version,{signal})
- if(!response.ok)throw Error('无法载入场景文件 '+name+' ('+response.status+')')
- if(name.endsWith('.json'))return response.json()
- const data=await response.arrayBuffer()
+ let data
+ if(window.CASA_HOSTED){
+    data=await hostedAsset(name,signal,inflate)
+    if(name.endsWith('.json'))return JSON.parse(new TextDecoder().decode(data))
+ }else{
+    const response=await fetch('./scene/'+name+'?r='+version,{signal})
+    if(!response.ok)throw Error('无法载入场景文件 '+name+' ('+response.status+')')
+    if(name.endsWith('.json'))return response.json()
+    data=await response.arrayBuffer()
+ }
  if(name.endsWith('.z')&&data.byteLength>10){
     const id=new Uint8Array(data,0,3)
     if(id[0]===31&&id[1]===139&&id[2]===8)return inflate(data)

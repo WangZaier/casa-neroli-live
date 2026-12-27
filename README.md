@@ -1,15 +1,32 @@
-# 橙花庭院 · 本机三维漫游
+# 橙花庭院 · WebGPU 光追与全屋建模测试
+
+这是一个用 **Three.js 和 WebGPU** 测试浏览器光线追踪与全屋三维建模的项目。你可以从林荫街道走进花园，穿过门廊进入客厅，再沿楼梯上到二层。试着关掉室内灯、走近床边或改变看玻璃的角度，观察光照、织物和反射如何变化。
+
+**[进入全屋漫游](https://coco-starcloud.com/casa-neroli/index.html)**　·　[从街景出发](https://coco-starcloud.com/casa-neroli/index.html?room=avenue)　·　[轻量版](https://coco-starcloud.com/casa-neroli/index.html?profile=phone)　·　[COCO 星云作品页](https://coco-starcloud.com/index.html?game=neroli)
+
+[![实机画面，正午的阳光透过拱窗照进客厅](webgpu-living.webp)](https://coco-starcloud.com/casa-neroli/index.html?room=living)
+
+## 在浏览器里体验
+
+桌面端用鼠标拖动环顾，W / A / S / D 移动，M 选择空间，F 切换飞行，L 开关室内灯。触屏用左下角摇杆移动，拖动画面转向，双指缩放。
+
+| 模式 | 首次加载的场景数据 | 入口 |
+| --- | ---: | --- |
+| 桌面精度 | 约 675 MB | [超清客厅](https://coco-starcloud.com/casa-neroli/index.html?profile=desktop&quality=ultra) |
+| 轻量精度 | 约 174 MB | [轻量客厅](https://coco-starcloud.com/casa-neroli/index.html?profile=phone) |
+
+主入口会按设备选择资源。建议在 Wi-Fi 下体验，首次加载期间可切换资源版本。公开版用网格绘制可见表面，再用 WGSL 在场景中追踪反射光线。光照结合预计算的间接光、实时阴影和停驻后的多帧采样。浏览器不支持 WebGPU 时尝试 WebGL 2。CUDA / OptiX 渲染是单独的本机可选项，网页访客无需安装。
 
 ## 首次从 GitHub 运行
 
-代码和导航缩略图在本仓库。模型、材质、光照与同机位对比原图保存在[私有发布 v1.0.0](https://github.com/WangZaier/casa-neroli-live/releases/tag/v1.0.0) 的 `CasaNeroli-Scene.zip`。只下载 GitHub 的 Source code 会缺少场景数据。
+代码和导航缩略图在本仓库。模型、材质、光照与同机位对比原图保存在 [v1.0.0 发布附件](https://github.com/WangZaier/casa-neroli-live/releases/tag/v1.0.0) 的 `CasaNeroli-Scene.zip`。只下载 GitHub 的 Source code 会缺少场景数据。
 
-Windows 上安装 Node.js、Git 和 GitHub CLI，使用有仓库读取权限的账号登录 GitHub CLI。下面的 PowerShell 命令在新目录中运行，项目使用 Node.js 24 测试。
+以下 PowerShell 命令使用 Git 与 Node.js 24。公开下载无需 GitHub 账号。
 
 ```powershell
-gh repo clone WangZaier/casa-neroli-live
+git clone https://github.com/WangZaier/casa-neroli-live.git
 Set-Location casa-neroli-live
-gh release download v1.0.0 --pattern CasaNeroli-Scene.zip
+curl.exe -fL --retry 3 -o CasaNeroli-Scene.zip https://github.com/WangZaier/casa-neroli-live/releases/download/v1.0.0/CasaNeroli-Scene.zip
 Expand-Archive -LiteralPath .\CasaNeroli-Scene.zip -DestinationPath .
 npm.cmd ci
 npm.cmd start
@@ -17,7 +34,8 @@ npm.cmd start
 
 也可从发布页手动下载源码和场景包，解压到同一个根目录。确认 `assets/chunks/index.json` 与 `app/scene-living-1.png` 已就位，再执行最后两条命令。打开 [WebGPU 客厅](http://127.0.0.1:43218/?room=living&engine=webgpu&quality=ultra) 即可。PC 鼠标向哪边拖就朝哪边看，触屏保留手指拖动画面的方式。
 
-* **手机静态版** 可直接下载同一发布页的 `CasaNeroli-Mobile.zip`，或在装好场景与依赖后执行 `node tools/mobile.mjs` 生成 `mobile-site`。
+* **桌面与轻量双版本静态站** 执行 `npm.cmd run build:site` 生成 `public-site`。将该目录里的内容一起放到 HTTPS 静态站点。保留 `scene` 里的分块原始字节，不要为 `.bin` 或 `.z` 强行添加 gzip 响应头。应用会按清单拼接或解压，单块最多 8 MiB。
+* **手机静态版** 可直接下载同一发布页的 `CasaNeroli-Mobile.zip`，或在装好场景与依赖后执行 `npm.cmd run build:mobile` 生成 `mobile-site`。
 * **可选本机 RTX** 将 `CasaNeroli-RTX-Win64.zip` 解压到项目根目录，保留 `.build` 和 `assets` 的层级。需要兼容的 Windows x64、NVIDIA 显卡、驱动和 CUDA 运行库。使用 WebGPU 或 WebGL 2 时可以跳过此包。
 * **工程范围** 这里保存当前漫游的代码、已转换的场景和本机 RTX 数据。下文中从 Blender 重新提取、烘焙或制作资产的步骤还需要独立的 Atelier 源工程和本地中间文件。早期版本、原始 Blender 工程和处理缓存不随本仓库分发。
 
@@ -76,7 +94,7 @@ npm.cmd start
 
 `127.0.0.1` 只指向当前设备。在手机上打开电脑的这个地址，访问的是手机本身。本机查看不会公开任何模型。
 
-`CasaNeroli-Mobile.zip` 是可供 HTTPS 静态网站使用的版本。把解压目录中的 `index.html` 和同级资源保持在一起，可部署到可信任的 HTTPS 站点或子目录。移动版使用独立的材质分辨率和几何精度，超清档停下后累积 20 次光照采样。对比页的桌面原图不随移动版分发。手机上建议横屏，左下摇杆移动，拖动画面环顾，双指缩放。打开房间菜单后可选「步行前往」或「直接到达」。手机无法使用 WebGPU 时改用 WebGL 2，设备内存和 GPU 能力仍会影响体验。压缩包包含浏览器能下载的三维模型和材质，请自行决定是否对外开放。
+`CasaNeroli-Mobile.zip` 是可供 HTTPS 静态网站使用的版本。把解压目录中的 `index.html` 和同级资源保持在一起，可部署到可信任的 HTTPS 站点或子目录。移动版使用独立的材质分辨率和几何精度，超清档停下后累积 20 次光照采样。对比页的桌面原图不随移动版分发。手机上建议横屏，左下摇杆移动，拖动画面环顾，双指缩放。打开房间菜单后可选「步行前往」或「直接到达」。手机无法使用 WebGPU 时改用 WebGL 2，设备内存和 GPU 能力仍会影响体验。压缩包包含浏览器能下载的三维模型和材质，再次发布前请查看[素材来源](CREDITS.md)和 [Three.js 许可](THREE-LICENSE.txt)。
 
 ## 修改和更新
 

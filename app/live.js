@@ -9,7 +9,14 @@ const query=new URLSearchParams(location.search)
 const wCanvas=$('wview')
 const phone=!!window.CASA_PORTABLE||query.get('profile')==='phone'||(query.get('profile')!=='desktop'&&(matchMedia('(any-pointer:coarse)').matches&&Math.min(screen.width,screen.height)<1120||navigator.userAgentData?.mobile===true))
 main.classList.toggle('portable',phone)
-const allowNative=!window.CASA_PORTABLE&&['127.0.0.1','localhost'].includes(location.hostname)&&!phone
+const allowNative=!window.CASA_HOSTED&&!window.CASA_PORTABLE&&['127.0.0.1','localhost'].includes(location.hostname)&&!phone
+if(window.CASA_HOSTED){
+ const alternate=new URL(location.href)
+ alternate.searchParams.set('profile',phone?'desktop':'phone')
+ const lighter=$('switchProfile')
+ lighter.href=alternate.href
+ lighter.textContent=phone?'切换至电脑版':'加载较慢？切换至轻量版'
+}
 let wg=null,loadingWG=null,gpuFault=false
 let closeFocus=query.get('focus')!=='off'
 let preferred=query.get('engine')==='webgl'?'gpu':'webgpu'

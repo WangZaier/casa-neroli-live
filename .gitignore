@@ -3,6 +3,7 @@
 /.build/
 /out/
 /mobile-site/
+/public-site/
 /Fabric/
 /Sunroom/
 __pycache__/

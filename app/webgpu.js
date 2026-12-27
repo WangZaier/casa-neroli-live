@@ -222,7 +222,7 @@ function drawMesh(encoder,obj,slot){
 async function initialize({device:g,format,phone,progress,signal,report},pipes){
  const prefix=phone?'p-':''
  const request=path=>readScene(path,signal)
- const index=phone&&!window.CASA_PORTABLE?'p-fitted.json':prefix+'index.json'
+ const index=phone&&!window.CASA_PORTABLE&&!window.CASA_HOSTED?'p-fitted.json':prefix+'index.json'
  const [manifest,meta,table,sky,detailData]=await Promise.all([index,prefix+'tree.json','mat.bin','env.bin',prefix+'meadow.z'].map(request))
  const readMesh=meshReader(manifest,signal)
  const mesh=manifest.mesh,mt=new Float32Array(table)

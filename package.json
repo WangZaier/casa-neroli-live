@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build:site": "node tools/mobile.mjs --site",
+    "build:mobile": "node tools/mobile.mjs"
   },
   "dependencies": {
     "three": "0.180.0",
