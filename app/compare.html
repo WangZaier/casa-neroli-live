@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同机位对比 · 橙花庭院</title>
+<link rel="icon" href="./seal.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#172e27;--sand:#fffcf5;--gold:#f6cb8e;--sage:#cad6cf;--gutter:clamp(13px,2.5vw,48px);font:15px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--ink);color:var(--sand)}
+body,h1,figure{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden}
+header,footer,nav,a,h1,button,.brand{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding-inline:var(--gutter);gap:12px}
+header{padding-block:15px}
+.brand{gap:10px}
+h1{line-height:1.07;align-items:flex-start;flex-direction:column;font:23px/1.06 Georgia,serif}
+h1 span{font:13px/1.45 SimSun,"Songti SC",serif;letter-spacing:.27em;margin-top:4px}
+svg{width:19px;height:19px;stroke-width:1.7;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;flex:none}
+a,button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;text-decoration:none;justify-content:center;gap:7px;padding:0;min-height:44px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#visit{border-radius:99px;font-weight:600;padding:0 22px;color:var(--ink);background:var(--sand)}
+#visit:hover{background:var(--gold)}
+nav{gap:clamp(18px,2.6vw,38px);justify-content:center}
+nav button{position:relative;color:var(--sage)}
+nav button:hover,nav button[aria-pressed=true]{color:var(--sand)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold)}
+main{position:relative;min-height:260px;background:#0d201c}
+figure,#slides,#slides img,#divider,.marker{position:absolute;inset:0;margin:0}
+figure{overflow:hidden;--part:48%;isolation:isolate}
+#slides img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+#slides img:first-child{z-index:1;clip-path:inset(0 calc(100% - var(--part)) 0 0)}
+.fit #slides img{object-fit:contain}
+#divider{appearance:none;width:calc(100% + 44px);left:-22px;height:100%;padding:0;border:0;border-radius:0;background:none;cursor:ew-resize;touch-action:pan-y;z-index:2}
+#divider::-webkit-slider-runnable-track{height:44px;border:0;background:transparent}
+#divider::-webkit-slider-thumb{appearance:none;height:44px;width:44px;border:0;margin-block-start:0;background:transparent}
+#divider::-moz-range-track{height:44px;background:none;border:0}
+#divider::-moz-range-thumb{height:44px;width:44px;border:0;background:none}
+.marker{left:var(--part);width:2px;transform:translateX(-1px);background:var(--sand);box-shadow:0 0 4px #0d201c88;z-index:3;pointer-events:none}
+.marker b{position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;color:var(--ink);background:var(--sand);border-radius:50%;box-shadow:0 3px 16px #10231866}
+.marker svg{width:26px;height:26px}
+#divider:focus-visible{outline-offset:-24px;outline:3px solid var(--ink)}
+#divider:focus-visible+.marker b{outline:3px solid var(--ink);box-shadow:0 0 0 6px var(--gold)}
+#divider:active+.marker b{background:var(--gold)}
+#slides:empty~input,#slides:empty~.marker{display:none}
+#status{position:absolute;inset:42% 10% auto;text-align:center;color:var(--sage);pointer-events:none}
+footer{font-size:14px;min-height:64px;padding-block:6px max(6px,env(safe-area-inset-bottom));color:var(--sage)}
+footer a{color:var(--sand)}
+footer a:hover,#fit:hover{color:var(--gold)}
+footer .middle{display:flex;gap:26px;align-items:center}
+#fit svg{width:16px}
+@media(max-width:860px){
+ header{display:grid;grid-template-columns:1fr auto;padding-block:11px 4px;row-gap:6px}
+ nav{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between;font-size:14px}
+ nav button{flex:auto}
+ .brand>img{width:30px;height:36px}
+ h1{font-size:20px}
+ h1 span{font-size:12px}
+ #visit{padding:0 15px;font-size:14px}
+ footer{font-size:13px;min-height:54px}
+ .middle label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ .marker b{width:42px;height:42px}
+}
+@media (max-width:370px){nav{font-size:12px}footer{font-size:12px;gap:6px}footer svg{width:14px}}
+@media (max-height:545px) and (orientation:landscape){
+ header{display:flex;gap:10px;padding:4px 13px;font-size:13px}
+ .brand h1{display:none}header nav{gap:14px;font-size:13px}
+ .brand>img{width:28px;height:34px}
+ footer{min-height:44px;padding:0 16px;font-size:13px}
+ #visit{min-height:36px;padding:0 13px}
+ main{min-height:180px}
+}
+@media(forced-colors:active){.marker{background:CanvasText}.marker b{border:2px solid CanvasText}#divider:focus-visible+.marker b{outline-color:Highlight}nav button[aria-pressed=true]{text-decoration:underline}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./seal.svg" alt="" width="39" height="44"><h1>Casa Neroli<span>橙花庭院</span></h1></div>
+  <nav aria-label="比较机位">
+    <button data-room="avenue">林荫街景</button>
+    <button data-room="street">住宅立面</button>
+    <button data-room="flowers">花坛</button>
+    <button data-room="living">客厅</button>
+    <button data-room="suite">主卧</button>
+  </nav>
+  <a id="visit" href="./?room=avenue&amp;engine=webgpu&amp;quality=ultra"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m7 12 1-2 4-2 3 4 4 1m-7-5-2 7 5 2 1 5m-6-7-1 3-4 3"/></svg>进入漫游</a>
+</header>
+<main>
+ <figure aria-label="橙花庭院同机位画面对比">
+   <div id="slides"></div><div id="status" role="status"></div>
+   <input type="range" id="divider" min="0" max="100" step="1" value="48">
+   <div class="marker" aria-hidden="true"><b><svg viewBox="0 0 28 28"><path d="m9 9-5 5 5 5m10-10 5 5-5 5"/></svg></b></div>
+ </figure>
+</main>
+<footer>
+  <a id="old" target="_blank" rel="noopener">优化前原图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+  <div class="middle">
+    <label for="divider">拖动分界线，比较同一机位</label>
+    <button id="fit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg><span>显示全图</span></button>
+  </div>
+  <a id="fresh" target="_blank" rel="noopener">优化后原图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</footer>
+<script type="module">
+ const $=id=>document.getElementById(id),board=document.querySelector('figure')
+ const controls=[...document.querySelectorAll('nav button')]
+ const division=$('divider')
+ function split(){
+   board.style.setProperty('--part',division.value+'%')
+   division.setAttribute('aria-valuetext','左侧优化前 '+division.value+'%，右侧优化后 '+(100-division.value)+'%')
+ }
+ division.oninput=split
+ split()
+ $('fit').onclick=()=>{
+   const fit=board.classList.toggle('fit')
+   $('fit').querySelector('span').textContent=fit?'铺满画面':'显示全图'
+ }
+ let pending=0
+ async function selectRoom(button){
+   const id=button.dataset.room,token=++pending
+   controls.forEach(b=>b.setAttribute('aria-pressed',String(button===b)))
+   $('visit').href='./?room='+id+'&engine=webgpu&quality=ultra'
+   const before='./scene-'+id+'-0.png',after='./scene-'+id+'-1.png'
+   $('old').href=before
+   $('fresh').href=after
+   history.replaceState(null,'','?room='+id)
+   $('slides').replaceChildren()
+   $('status').textContent='正在载入'+button.textContent+'原图'
+   const images=[before,after].map((src,i)=>{
+     const im=new Image(3200,1519)
+     im.alt=button.textContent+(i?'优化后':'优化前')+' · WebGPU 原帧'
+     im.decoding='async'
+     if(i)im.fetchPriority='high'
+     im.src=src
+     return im
+   })
+   try{
+     await Promise.all(images.map(im=>im.decode()))
+     if(token!==pending)return
+     $('slides').replaceChildren(...images)
+     $('status').textContent=''
+   }catch{
+     if(token===pending)$('status').textContent='原图加载失败，请再点一次这个机位。'
+   }
+ }
+ for(const b of controls)b.onclick=()=>selectRoom(b)
+ const room=new URLSearchParams(location.search).get('room')
+ selectRoom(controls.find(el=>el.dataset.room===room)||controls[0])
+</script>
+</body>
+</html>

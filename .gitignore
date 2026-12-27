@@ -1,0 +1,30 @@
+# Machine-specific dependencies and local output
+/node_modules/
+/.build/
+/out/
+/mobile-site/
+/Fabric/
+/Sunroom/
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+Thumbs.db
+.DS_Store
+
+# Versioned GitHub Release assets (see README)
+/assets/chunks/
+/assets/*.bin
+/app/scene-*.png
+
+# Only the covers and navigation thumbnails belong in git
+/captures/*
+!/captures/room-*.jpg
+!/captures/scene-*.jpg
+!/captures/square-*.jpg
