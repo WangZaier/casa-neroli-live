@@ -2,9 +2,9 @@
 
 这是一个用 **Three.js 和 WebGPU** 测试浏览器光线追踪与全屋三维建模的项目。你可以从林荫街道走进花园，穿过门廊进入客厅，再沿楼梯上到二层。试着关掉室内灯、走近床边或改变看玻璃的角度，观察光照、织物和反射如何变化。
 
-**[进入全屋漫游](https://coco-starcloud.com/casa-neroli/index.html)**　·　[从街景出发](https://coco-starcloud.com/casa-neroli/index.html?room=avenue)　·　[轻量版](https://coco-starcloud.com/casa-neroli/index.html?profile=phone)　·　[COCO 星云作品页](https://coco-starcloud.com/index.html?game=neroli)
+**[在 GitHub Pages 进入全屋漫游](https://wangzaier.github.io/casa-neroli-live/)**　·　[从街景出发](https://wangzaier.github.io/casa-neroli-live/?room=avenue)　·　[轻量版](https://wangzaier.github.io/casa-neroli-live/?profile=phone)　·　[COCO 星云作品页](https://coco-starcloud.com/index.html?game=neroli)
 
-[![实机画面，正午的阳光透过拱窗照进客厅](webgpu-living.webp)](https://coco-starcloud.com/casa-neroli/index.html?room=living)
+[![实机画面，正午的阳光透过拱窗照进客厅](webgpu-living.webp)](https://wangzaier.github.io/casa-neroli-live/?room=living)
 
 ## 在浏览器里体验
 
@@ -12,10 +12,10 @@
 
 | 模式 | 首次加载的场景数据 | 入口 |
 | --- | ---: | --- |
-| 桌面精度 | 约 675 MB | [超清客厅](https://coco-starcloud.com/casa-neroli/index.html?profile=desktop&quality=ultra) |
-| 轻量精度 | 约 174 MB | [轻量客厅](https://coco-starcloud.com/casa-neroli/index.html?profile=phone) |
+| 桌面精度 | 约 675 MB | [超清客厅](https://wangzaier.github.io/casa-neroli-live/?profile=desktop&quality=ultra) |
+| 轻量精度 | 约 174 MB | [轻量客厅](https://wangzaier.github.io/casa-neroli-live/?profile=phone) |
 
-主入口会按设备选择资源。建议在 Wi-Fi 下体验，首次加载期间可切换资源版本。公开版用网格绘制可见表面，再用 WGSL 在场景中追踪反射光线。光照结合预计算的间接光、实时阴影和停驻后的多帧采样。浏览器不支持 WebGPU 时尝试 WebGL 2。CUDA / OptiX 渲染是单独的本机可选项，网页访客无需安装。
+主入口会按设备选择资源。建议在 Wi-Fi 下体验，首次加载期间可切换资源版本。GitHub Pages 版用网格绘制可见表面，再用 WGSL 在场景中追踪反射光线。光照结合预计算的间接光、实时阴影和停驻后的多帧采样。浏览器不支持 WebGPU 时尝试 WebGL 2。CUDA / OptiX 渲染是单独的本机可选项，网页访客无需安装。
 
 ## 首次从 GitHub 运行
 
@@ -39,7 +39,11 @@ npm.cmd start
 * **可选本机 RTX** 将 `CasaNeroli-RTX-Win64.zip` 解压到项目根目录，保留 `.build` 和 `assets` 的层级。需要兼容的 Windows x64、NVIDIA 显卡、驱动和 CUDA 运行库。使用 WebGPU 或 WebGL 2 时可以跳过此包。
 * **工程范围** 这里保存当前漫游的代码、已转换的场景和本机 RTX 数据。下文中从 Blender 重新提取、烘焙或制作资产的步骤还需要独立的 Atelier 源工程和本地中间文件。早期版本、原始 Blender 工程和处理缓存不随本仓库分发。
 
-## 再次打开
+## 更新 GitHub Pages
+
+由维护者在 [Pages 发布页面](https://github.com/WangZaier/casa-neroli-live/actions/workflows/pages.yml) 选择 `Run workflow`，分支选 `main`。发布时读取 v1.0.0 的场景包，校验 SHA-256，构建并只部署 `public-site` 里的网页文件。更换场景包时需要一起更新 [工作流](.github/workflows/pages.yml) 中的版本和校验值。普通提交不会触发发布。
+
+## 再次打开本机版本
 
 打开 [正午林荫街景](http://127.0.0.1:43218/?room=avenue&quality=ultra)、[客厅](http://127.0.0.1:43218/) 或 [从街边步行到客厅](http://127.0.0.1:43218/?room=street&walk=living)。如果电脑重启过，在这个文件夹双击 `Start-Here.cmd`，保留打开的服务窗口，再用 Chrome 访问上述链接。端口已经在使用时，先试现有链接。也可在这里执行 `npm.cmd start`。服务仅监听本机回环地址。
 
